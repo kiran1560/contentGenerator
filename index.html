@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Content Generator</title>
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, lavender 40%, violet 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  h2 {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 26px;
+    color: indigo;
+    text-shadow: 2px 2px 6px lavenderblush;
+  }
+  textarea {
+    width: 80%;
+    max-width: 600px;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #b57edc; /* medium purple border */
+    font-size: 16px;
+    background-color: #f3e8ff; /* soft lavender background */
+  }
+  button {
+    padding: 10px 20px;
+    background-color: purple;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    /* box-shadow: 2px 2px 5px rgba(75,0,130,0.6); */
+  }
+  button:hover {
+    background-color: darkviolet;
+  }
+  #response {
+    margin-top: 20px;
+    padding: 15px;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 8px;
+    background: lavenderblush;
+    border: 1px solid thistle;
+    box-shadow: 0 2px 6px rgba(75,0,130,0.3);
+    white-space: pre-wrap;
+    font-size: 16px;
+    color: #4b0082; /* indigo text */
+  }
+</style>
+
+</head>
+<body>
+  <h2>AI Content Generator (Gemini)</h2>
+  <textarea id="userInput" rows="5" placeholder="Type your request here..."></textarea>
+  <br />
+  <button onclick="askGemini()">Ask Gemini</button>
+  <div id="response"></div>
+
+  <script>
+    async function askGemini() {
+      const userInput = document.getElementById("userInput").value.trim();
+      if (!userInput) {
+        alert("Please enter something!");
+        return;
+      }
+
+      document.getElementById("response").innerText = "Thinking... ⏳";
+
+      try {
+        const res = await fetch("http://localhost:5000/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: userInput }),
+        });
+
+        const data = await res.json();
+        document.getElementById("response").innerText = data.reply;
+      } catch (err) {
+        document.getElementById("response").innerText = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
